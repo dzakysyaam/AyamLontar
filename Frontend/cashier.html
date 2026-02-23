@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cashier POS</title>
+  <link rel="stylesheet" href="/dist/output.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+<!-- ===== CASHIER GUARD ===== -->
+<script type="module">
+import { getToken } from "/js/api.js";
+import { getUserRole } from "/js/auth.js";
+
+async function guardCashier() {
+  const token = getToken();
+  if (!token) {
+    location.replace("/auth.html");
+    return;
+  }
+
+  try {
+    const role = await getUserRole();
+    if (!["cashier", "staff"].includes(role)) {
+      location.replace("/admin.html");
+    }
+  } catch {
+    location.replace("/auth.html");
+  }
+}
+
+/* ⛔ FIX BACK / SWIPE */
+window.addEventListener("pageshow", guardCashier);
+
+/* normal load */
+guardCashier();
+</script>
+
+<!-- ======================================= -->
+
+<header id="cashierHeader" class="h-16 bg-white border-b"></header>
+
+<div class="flex min-h-screen">
+  <aside id="cashierSidebar" class="w-64 bg-white border-r"></aside>
+  <main id="app" class="flex-1 p-4"></main>
+</div>
+
+<script type="module" src="/js/layout/cashier-sidebar.js"></script>
+<script type="module" src="/js/pages/cashier/index.js"></script>
+
+</body>
+</html>

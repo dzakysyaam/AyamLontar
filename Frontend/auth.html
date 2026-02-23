@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login - AyamLoncat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/dist/output.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-violet-100 flex items-center justify-center p-6"
+    style="font-family: 'Plus Jakarta Sans', sans-serif"
+  >
+    <div class="w-full max-w-md">
+      <div class="card p-4 sm:p-5 md:p-6 w-full">
+        <div class="mb-5">
+          <div class="flex items-center justify-center gap-3">
+            <div class="flex items-center gap-3">
+              <img
+                src="/assets/favicon.svg"
+                alt="logo"
+                width="50"
+                height="50"
+              />
+              <div>
+                <div class="text-2xl font-semibold">AyamLoncat POS</div>
+                <div class="text-sm text-gray-600">
+                  Masuk untuk akses dashboard
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="app"></div>
+        <div class="mt-4 text-sm text-center text-gray-600">
+          Belum setup admin?
+          <a class="text-gray-900 underline" href="/setup.html">Klik setup</a>
+        </div>
+      </div>
+
+      <div
+        class="hidden lg:block rounded-2xl overflow-hidden border bg-gradient-to-br from-violet-600 to-indigo-600 text-white relative mt-6"
+      >
+        <div class="p-10">
+          <div class="text-3xl font-semibold leading-tight">Welcome back</div>
+          <div class="text-white/80 mt-2">
+            Kelola menu, stok, absensi, dan laporan keuangan dalam satu
+            dashboard.
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 gap-4 text-sm">
+            <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+              <div class="font-semibold">Realtime</div>
+              <div class="text-white/80 mt-1">
+                Update menu & stok langsung tampil di web order.
+              </div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+              <div class="font-semibold">Aman</div>
+              <div class="text-white/80 mt-1">
+                Kontrol kas shift + audit log transaksi.
+              </div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+              <div class="font-semibold">Absensi</div>
+              <div class="text-white/80 mt-1">
+                Hadir/Izin/Sakit dengan foto muka.
+              </div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/15 p-4">
+              <div class="font-semibold">Promosi</div>
+              <div class="text-white/80 mt-1">
+                Diskon 20% untuk pelanggan setia.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="absolute -bottom-20 -right-20 w-[360px] h-[360px] rounded-full bg-white/10 blur-2xl"
+        ></div>
+        <div
+          class="absolute -top-20 -left-20 w-[320px] h-[320px] rounded-full bg-white/10 blur-2xl"
+        ></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/pages/auth.js"></script>
+  </body>
+</html>

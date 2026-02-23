@@ -1,0 +1,175 @@
+  <!DOCTYPE html>
+  <html lang="id">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Admin Panel</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <!-- CSS -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+      <link rel="stylesheet" href="/dist/output.css" />
+      <link rel="stylesheet" href="/css/app.css" />
+    </head>
+
+    <body
+      class="bg-gray-50 text-gray-900"
+      style="font-family: 'Plus Jakarta Sans', sans-serif"
+    >
+
+    <!-- ADMIN GUARD -->
+<script type="module">
+import { getToken } from "/js/api.js";
+import { getUserRole } from "/js/auth.js";
+
+async function guardAdmin() {
+  const token = getToken();
+  if (!token) {
+    location.replace("/auth.html");
+    return;
+  }
+
+  try {
+    const role = await getUserRole();
+    if (role === "cashier" || role === "staff") {
+      location.replace("/cashier.html");
+    }
+  } catch {
+    location.replace("/auth.html");
+  }
+}
+
+/* ⛔ INI FIX BACK / SWIPE */
+window.addEventListener("pageshow", guardAdmin);
+
+/* normal load */
+guardAdmin();
+</script>
+
+
+      <!-- OVERLAY -->
+      <div
+        id="overlay"
+        class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"
+      ></div>
+
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-40 w-72 bg-white border-r transform -translate-x-full transition-transform lg:translate-x-0 flex flex-col"
+      >
+        <!-- HEADER -->
+        <div class="h-16 flex items-center px-6 border-b shrink-0">
+          <div class="flex items-center gap-3">
+            <img src="/assets/favicon.svg" alt="logo" width="28" height="28" />
+            <div>
+              <div class="font-semibold">AyamLoncat</div>
+              <div class="text-xs text-gray-500">POS Admin</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MENU -->
+        <nav class="flex-1 px-3 py-4 space-y-1 text-sm overflow-y-auto">
+          <a data-page="dashboard" class="nav">Dashboard</a>
+
+          <a data-page="konfirmasi-pembayaran" class="nav">Status Transaksi</a>
+
+          <div>
+            <button class="nav w-full text-left" data-toggle="laporan">
+              Laporan
+            </button>
+            <div id="grp-laporan" class="ml-6 mt-1 space-y-1 hidden">
+              <a data-page="laporan/rangkuman-penjualan" class="subnav"
+                >Rangkuman</a
+              >
+              <a data-page="laporan/detail-penjualan" class="subnav">Daftar Transaksi</a>
+              <a data-page="laporan/metode-pembayaran" class="subnav">Metode Transaksi</a>
+              <a data-page="laporan/pembatalan-pesanan" class="subnav"
+                >Pembatalan</a
+              >
+            </div>
+          </div>
+
+          <div>
+            <button class="nav w-full text-left" data-toggle="menu">Menu</button>
+            <div id="grp-menu" class="ml-6 mt-1 space-y-1 hidden">
+              <a data-page="menu/kategori" class="subnav">Kategori</a>
+              <a data-page="menu/daftar-menu" class="subnav">Daftar Menu</a>
+              <a data-page="menu/stok-menu" class="subnav">Stok Bahan</a>
+            </div>
+          </div>
+
+          <div>
+            <button class="nav w-full text-left" data-toggle="cabang">
+              Cabang
+            </button>
+            <div id="grp-cabang" class="ml-6 mt-1 space-y-1 hidden">
+              <a data-page="cabang/pendapatan-cabang" class="subnav"
+                >Pendapatan</a
+              >
+              <a data-page="cabang/stok-bahan-cabang" class="subnav"
+                >Stok Bahan</a
+              >
+            </div>
+          </div>
+
+          <div>
+            <button class="nav w-full text-left" data-toggle="absensi">
+              Karyawan
+            </button>
+            <div id="grp-absensi" class="ml-6 mt-1 space-y-1 hidden">
+              <a data-page="absensi/DaftarKehadiran" class="subnav"
+                >Daftar Kehadiran</a
+              >
+              <a data-page="absensi/karyawan" class="subnav">Data Karyawan</a>
+            </div>
+          </div>
+
+          <a data-page="promosi" class="nav">Promosi</a>
+          <a data-page="manage-staff" class="nav">Akun Staff</a>
+          <a data-page="settings" class="nav">Settings</a>
+        </nav>
+
+        <!-- FOOTER -->
+        <div class="border-t p-4 shrink-0">
+          <button id="btnLogout" class="btn-ghost w-full">Keluar</button>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <div class="lg:ml-72 min-h-screen flex flex-col">
+        <header
+          class="h-16 bg-white border-b flex items-center justify-between px-4 gap-3"
+        >
+          <div class="flex items-center gap-3">
+            <button id="btnOpen" class="lg:hidden btn-ghost px-3">☰</button>
+            <div>
+              <h1 id="pageTitle" class="font-semibold">Dashboard</h1>
+              <div class="text-xs text-gray-500">
+                Selamat datang! Berikut ringkasan bisnis Anda hari ini.
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div id="clock" class="text-sm font-semibold text-gray-700"></div>
+          </div>
+        </header>
+
+        <!-- SPA CONTAINER -->
+        <main id="app" class="flex-1 p-4 md:p-6 bg-gray-50 text-gray-900"></main>
+      </div>
+
+      <!-- LIBS -->
+      <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+      <!-- APP -->
+      <script type="module" src="/js/layout/admin-sidebar.js"></script>
+      <script type="module" src="/js/pages/admin/index.js"></script>
+    </body>
+  </html>
