@@ -47,3 +47,22 @@ Dirancang untuk mendukung operasional restoran secara efisien dan scalable.
 ---
 
 ##  Project Structure
+POS/
+├── Backend/
+│ ├── src/
+│ │ ├── config/
+│ │ ├── controllers/
+│ │ ├── middleware/
+│ │ ├── routes/
+│ │ ├── services/
+│ │ ├── sql/
+│ │ ├── utils/
+│ │ ├── app.js
+│ │ └── server.js
+│ └── package.json
+│
+└── Frontend/
+├── js/
+├── css/
+├── tailwind/
+└── *.html
